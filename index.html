@@ -42,6 +42,8 @@ const LV=[
  sl:[{cx:330,cy:250,w:24,h:150,ax:0,ay:1,amp:120,sp:.9,ph:0},{cx:480,cy:130,w:150,h:20,ax:1,ay:0,amp:100,sp:.7,ph:1.5}]}];
 let lv=0,st='title',k={},s,S,ast,sl,t,fuel,hull,inv,score=0,base=0,msg='',msgT=0,clock=0,hs=0,thr=0,used=0,rs=0,ae=0,dist=999;
 function begin(i){lv=i;const L=LV[i];s={x:L.ship[0],y:L.ship[1],vx:0,vy:0,a:-.5};S={...L.st,a:0};ast=L.ast.map(a=>({...a}));sl=L.sl.map(a=>({...a,x:a.cx,y:a.cy}));
+ t=L.time;fuel=L.fuel;hull=3;inv=0;score=base;used=0;thr=0;st='play';document.getElementById('ov').style.display='none';}
+function wrap(a){while(a>P2)a-=2*P2;while(a<-P2)a+=2*P2;return a;}
 </script>
 </body>
 </html>
