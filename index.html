@@ -65,6 +65,11 @@ function upd(dt){
  if((k.ArrowDown||k.s)&&fuel>0){s.vx-=Math.cos(s.a)*60*dt;s.vy-=Math.sin(s.a)*60*dt;fuel-=10*dt;thr=-1;used=1;}
  fuel=Math.max(0,fuel);
  s.x+=s.vx*dt;s.y+=s.vy*dt;
+ if(s.x<10){s.x=10;s.vx=Math.abs(s.vx)*.5;}if(s.x>W-10){s.x=W-10;s.vx=-Math.abs(s.vx)*.5;}
+ if(s.y<38){s.y=38;s.vy=Math.abs(s.vy)*.5;}if(s.y>H-10){s.y=H-10;s.vy=-Math.abs(s.vy)*.5;}
+ S.x+=S.vx*dt;S.y+=S.vy*dt;S.a+=S.w*dt;
+ if(S.x<110||S.x>W-110)S.vx*=-1;if(S.y<90||S.y>H-90)S.vy*=-1;
+ const pn=S.a+P2,px=S.x+Math.cos(pn)*34,py=S.y+Math.sin(pn)*34,pvx=S.vx-S.w*34*Math.sin(pn),pvy=S.vy+S.w*34*Math.cos(pn);
 </script>
 </body>
 </html>
