@@ -53,6 +53,8 @@ function end(win,why){st=win?'win':'lose';const o=document.getElementById('ov'),
 document.getElementById('go').onclick=()=>{if(st==='title')begin(0);else if(st==='win'){if(lv===0)begin(1);else{base=0;begin(0);}}else begin(lv);};
 document.getElementById('rs').onclick=()=>{if(st!=='title')begin(lv);};
 addEventListener('keydown',e=>{const key=e.key.length===1?e.key.toLowerCase():e.key;k[key]=1;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)&&e.target.tagName!=='BUTTON')e.preventDefault();if(key==='r'&&st!=='title')begin(lv);});
+addEventListener('keyup',e=>{k[e.key.length===1?e.key.toLowerCase():e.key]=0;});
+function hit(nx,ny,ox,oy,ovx,ovy){const d=Math.hypot(nx,ny)||1;
 </script>
 </body>
 </html>
