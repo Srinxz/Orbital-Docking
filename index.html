@@ -94,6 +94,12 @@ function draw(){
   sl.forEach(r=>{ctx.fillStyle='#c4423a';ctx.fillRect(r.x-r.w/2,r.y-r.h/2,r.w,r.h);ctx.fillStyle='#f2c14e';for(let i=0;i<(r.w>r.h?r.w:r.h);i+=20){if(r.w>r.h)ctx.fillRect(r.x-r.w/2+i,r.y-r.h/2,10,r.h);else ctx.fillRect(r.x-r.w/2,r.y-r.h/2+i,r.w,10);}});
   ctx.strokeStyle='rgba(110,231,255,.6)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(s.x+(s.vx-(S.vx-S.w*34*Math.sin(S.pn)))*.6,s.y+(s.vy-(S.vy+S.w*34*Math.cos(S.pn)))*.6);ctx.stroke();
   if(st!=='title'){ctx.save();ctx.translate(s.x,s.y);ctx.rotate(s.a);ctx.globalAlpha=inv>0&&Math.floor(clock*12)%2?.35:1;
+   if(thr===1){ctx.fillStyle='#ff9f43';ctx.beginPath();ctx.moveTo(-8,-4);ctx.lineTo(-18-Math.random()*6,0);ctx.lineTo(-8,4);ctx.fill();}
+   if(thr===-1){ctx.fillStyle='#6ee7ff';ctx.fillRect(8,-6,6,2);ctx.fillRect(8,4,6,2);}
+   ctx.fillStyle='#e8f0ff';ctx.beginPath();ctx.moveTo(12,0);ctx.lineTo(-9,-8);ctx.lineTo(-5,0);ctx.lineTo(-9,8);ctx.closePath();ctx.fill();ctx.fillStyle='#6ee7ff';ctx.fillRect(2,-2,4,4);ctx.restore();}}
+ ctx.fillStyle='rgba(5,8,18,.88)';ctx.fillRect(0,0,W,28);
+ txt('Level '+(lv+1)+': '+L.name,10,20,19);
+ txt('Score '+score,230,20,19);
 }
 </script>
 </body>
