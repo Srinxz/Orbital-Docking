@@ -30,5 +30,9 @@ button.alt{background:var(--panel);border:1px solid var(--line);color:var(--ink)
 <canvas id="c" width="800" height="500" aria-label="Orbital Docking game"></canvas>
 <div id="ov"><h2 id="oh">Orbital Docking</h2><p id="op">Fly your craft to the station's docking port. To dock, the nose must touch the port, your speed relative to the port must be under 30, and your angle must line up with the port within about 17 degrees.</p><button id="go">Start level 1</button></div>
 </div>
+<div id="bar"><span>Rotate: A/D or left/right &nbsp; Thrust: W/up &nbsp; Reverse: S/down</span><button class="alt" id="rs">Restart level</button></div>
+<script>
+const W=800,H=500,cv=document.getElementById('c'),ctx=cv.getContext('2d'),P2=Math.PI;
+</script>
 </body>
 </html>
