@@ -83,6 +83,12 @@ function upd(dt){
  if(st==='play'&&t<=0){t=0;end(false,'time');}
 }
 function txt(q,x,y,sz,al,col){ctx.font='700 '+sz+'px "Barlow Condensed","Arial Narrow",Arial,sans-serif';ctx.textAlign=al||'left';ctx.fillStyle=col||'#e8f0ff';ctx.fillText(q,x,y);}
+function draw(){
+ const L=LV[lv];ctx.fillStyle='#070b18';ctx.fillRect(0,0,W,H);ctx.fillStyle='#8fa4d8';STARS.forEach(q=>ctx.fillRect(q[0],q[1],q[2],q[2]));
+ if(S){
+  const ok=rs<30&&ae<.3;
+  ctx.strokeStyle=ok?'rgba(90,255,150,.5)':'rgba(255,159,67,.35)';ctx.lineWidth=1.5;ctx.setLineDash([6,6]);ctx.beginPath();ctx.moveTo(S.px,S.py);ctx.lineTo(S.px+Math.cos(S.pn)*140,S.py+Math.sin(S.pn)*140);ctx.stroke();ctx.setLineDash([]);
+ }
 }
 </script>
 </body>
