@@ -49,6 +49,10 @@ function end(win,why){st=win?'win':'lose';const o=document.getElementById('ov'),
  if(win){const pr=(rs<12&&ae<.1)?150:0,bonus=Math.ceil(t)*5+Math.floor(fuel)+hull*100+pr;score+=500+bonus;
   if(lv===0){base=score;h.textContent='Docked';p.textContent='Soft contact, latches closed. Score '+score+' (includes a '+bonus+' point bonus for time, fuel, hull and precision). Next: a spinning station, sliding gates and a 60 second countdown.';b.textContent='Start level 2';}
   else{hs=Math.max(hs,score);h.textContent='Mission complete';p.textContent='Final score '+score+' (best '+hs+').';b.textContent='Play again';}
+ }else{h.textContent=why==='hull'?'Hull breached':'Countdown expired';p.textContent=why==='hull'?'Too many impacts. Ease off the thrust near the station and keep clear of the drifting rocks.':'The docking window closed. Burn a bit harder early, then brake before you reach the port.';b.textContent='Retry level '+(lv+1);}}
+document.getElementById('go').onclick=()=>{if(st==='title')begin(0);else if(st==='win'){if(lv===0)begin(1);else{base=0;begin(0);}}else begin(lv);};
+document.getElementById('rs').onclick=()=>{if(st!=='title')begin(lv);};
+addEventListener('keydown',e=>{const key=e.key.length===1?e.key.toLowerCase():e.key;k[key]=1;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)&&e.target.tagName!=='BUTTON')e.preventDefault();if(key==='r'&&st!=='title')begin(lv);});
 </script>
 </body>
 </html>
