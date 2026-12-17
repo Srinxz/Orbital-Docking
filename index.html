@@ -100,7 +100,12 @@ function draw(){
  ctx.fillStyle='rgba(5,8,18,.88)';ctx.fillRect(0,0,W,28);
  txt('Level '+(lv+1)+': '+L.name,10,20,19);
  txt('Score '+score,230,20,19);
-}
+ txt('Time '+Math.ceil(t),330,20,19,'left',t<12?'#ff6a55':'#e8f0ff');
+ txt('Fuel',430,20,19);ctx.fillStyle='#000';ctx.fillRect(470,8,120,12);ctx.fillStyle=fuel<50?'#ff6a55':'#6ee7ff';ctx.fillRect(470,8,120*fuel/L.fuel,12);
+ txt('Hull '+'♥'.repeat(Math.max(0,hull)),620,20,19,'left','#ff7a8a');
+ if(st!=='title'){txt('Rel speed '+rs.toFixed(0)+' / 30',12,H-12,19,'left',rs<30?'#5dff9a':'#ff9f43');txt('Angle error '+(ae*57.3).toFixed(0)+'° / 17°',200,H-12,19,'left',ae<.3?'#5dff9a':'#ff9f43');}
+ let h='';
+ if(st==='play'){if(msgT>0)h=msg;else if(lv===0){if(!used)h='Rotate with A/D, thrust with W, reverse thrust with S';else if(dist>150)h='Fly toward the amber docking port. The cyan line shows your motion relative to it';else h='Face the port along the dashed line and bring relative speed under 30';}
 </script>
 </body>
 </html>
