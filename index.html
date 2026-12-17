@@ -70,6 +70,11 @@ function upd(dt){
  S.x+=S.vx*dt;S.y+=S.vy*dt;S.a+=S.w*dt;
  if(S.x<110||S.x>W-110)S.vx*=-1;if(S.y<90||S.y>H-90)S.vy*=-1;
  const pn=S.a+P2,px=S.x+Math.cos(pn)*34,py=S.y+Math.sin(pn)*34,pvx=S.vx-S.w*34*Math.sin(pn),pvy=S.vy+S.w*34*Math.cos(pn);
+ rs=Math.hypot(s.vx-pvx,s.vy-pvy);ae=Math.abs(wrap(s.a-(pn+P2)));dist=Math.hypot(s.x-px,s.y-py);
+ S.px=px;S.py=py;S.pn=pn;
+ for(const a of ast){a.x+=a.vx*dt;a.y+=a.vy*dt;if(a.x<a.r||a.x>W-a.r)a.vx*=-1;if(a.y<40+a.r||a.y>H-a.r)a.vy*=-1;
+  const d=Math.hypot(s.x-a.x,s.y-a.y);if(d<a.r+9){const nx=(s.x-a.x)/(d||1),ny=(s.y-a.y)/(d||1);s.x=a.x+nx*(a.r+10);s.y=a.y+ny*(a.r+10);hit(nx,ny,0,0,a.vx,a.vy);}}
+ for(const r of sl){const o=Math.sin(clock*r.sp+r.ph)*r.amp;r.x=r.cx+r.ax*o;r.y=r.cy+r.ay*o;
 </script>
 </body>
 </html>
