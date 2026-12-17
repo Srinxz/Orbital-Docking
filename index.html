@@ -24,5 +24,11 @@ button.alt{background:var(--panel);border:1px solid var(--line);color:var(--ink)
 #bar{display:flex;gap:14px;align-items:center;justify-content:space-between;width:100%;max-width:880px;margin-top:10px;color:var(--mute);font-size:18px;flex-wrap:wrap}
 </style>
 </head>
+<body>
+<h1>Orbital Docking</h1>
+<div id="wrap">
+<canvas id="c" width="800" height="500" aria-label="Orbital Docking game"></canvas>
+<div id="ov"><h2 id="oh">Orbital Docking</h2><p id="op">Fly your craft to the station's docking port. To dock, the nose must touch the port, your speed relative to the port must be under 30, and your angle must line up with the port within about 17 degrees.</p><button id="go">Start level 1</button></div>
+</div>
 </body>
 </html>
