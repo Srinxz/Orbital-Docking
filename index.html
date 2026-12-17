@@ -33,6 +33,12 @@ button.alt{background:var(--panel);border:1px solid var(--line);color:var(--ink)
 <div id="bar"><span>Rotate: A/D or left/right &nbsp; Thrust: W/up &nbsp; Reverse: S/down</span><button class="alt" id="rs">Restart level</button></div>
 <script>
 const W=800,H=500,cv=document.getElementById('c'),ctx=cv.getContext('2d'),P2=Math.PI;
+const STARS=Array.from({length:70},()=>[Math.random()*W,Math.random()*H,Math.random()*1.5+.4]);
+const LV=[
+{name:'Quiet orbit',time:120,fuel:320,st:{x:600,y:250,vx:-6,vy:5,w:0},ship:[120,420],
+ ast:[{x:350,y:150,vx:12,vy:8,r:18}],sl:[]},
+{name:'Shifting gates',time:60,fuel:230,st:{x:620,y:260,vx:-9,vy:7,w:.22},ship:[100,440],
+ ast:[{x:300,y:380,vx:-14,vy:-9,r:16}],
 </script>
 </body>
 </html>
