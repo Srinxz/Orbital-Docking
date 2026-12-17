@@ -106,6 +106,13 @@ function draw(){
  if(st!=='title'){txt('Rel speed '+rs.toFixed(0)+' / 30',12,H-12,19,'left',rs<30?'#5dff9a':'#ff9f43');txt('Angle error '+(ae*57.3).toFixed(0)+'° / 17°',200,H-12,19,'left',ae<.3?'#5dff9a':'#ff9f43');}
  let h='';
  if(st==='play'){if(msgT>0)h=msg;else if(lv===0){if(!used)h='Rotate with A/D, thrust with W, reverse thrust with S';else if(dist>150)h='Fly toward the amber docking port. The cyan line shows your motion relative to it';else h='Face the port along the dashed line and bring relative speed under 30';}
+  else if(!used)h='The station is spinning: the port sweeps around. Mind the sliding gates';}
+ if(h){ctx.fillStyle='rgba(5,8,18,.88)';ctx.fillRect(80,H-58,640,28);txt(h,W/2,H-38,19,'center');}
+}
+let last=performance.now();
+function loop(n){const dt=Math.min(.033,(n-last)/1000);last=n;upd(dt);draw();requestAnimationFrame(loop);}
+begin(0);st='title';document.getElementById('ov').style.display='flex';
+requestAnimationFrame(loop);
 </script>
 </body>
 </html>
