@@ -44,6 +44,11 @@ let lv=0,st='title',k={},s,S,ast,sl,t,fuel,hull,inv,score=0,base=0,msg='',msgT=0
 function begin(i){lv=i;const L=LV[i];s={x:L.ship[0],y:L.ship[1],vx:0,vy:0,a:-.5};S={...L.st,a:0};ast=L.ast.map(a=>({...a}));sl=L.sl.map(a=>({...a,x:a.cx,y:a.cy}));
  t=L.time;fuel=L.fuel;hull=3;inv=0;score=base;used=0;thr=0;st='play';document.getElementById('ov').style.display='none';}
 function wrap(a){while(a>P2)a-=2*P2;while(a<-P2)a+=2*P2;return a;}
+function flash(m){msg=m;msgT=2.5;}
+function end(win,why){st=win?'win':'lose';const o=document.getElementById('ov'),h=document.getElementById('oh'),p=document.getElementById('op'),b=document.getElementById('go');o.style.display='flex';
+ if(win){const pr=(rs<12&&ae<.1)?150:0,bonus=Math.ceil(t)*5+Math.floor(fuel)+hull*100+pr;score+=500+bonus;
+  if(lv===0){base=score;h.textContent='Docked';p.textContent='Soft contact, latches closed. Score '+score+' (includes a '+bonus+' point bonus for time, fuel, hull and precision). Next: a spinning station, sliding gates and a 60 second countdown.';b.textContent='Start level 2';}
+  else{hs=Math.max(hs,score);h.textContent='Mission complete';p.textContent='Final score '+score+' (best '+hs+').';b.textContent='Play again';}
 </script>
 </body>
 </html>
