@@ -80,6 +80,10 @@ function upd(dt){
  const nx=s.x+Math.cos(s.a)*12,ny=s.y+Math.sin(s.a)*12;
  if(Math.hypot(nx-px,ny-py)<14){if(rs<30&&ae<.3)return end(true);const d=Math.hypot(s.x-S.x,s.y-S.y)||1;s.x=S.x+(s.x-S.x)/d*50;s.y=S.y+(s.y-S.y)/d*50;hit(s.x-S.x,s.y-S.y,0,0,S.vx,S.vy);if(st==='play')flash(rs>=30?'Too fast: relative speed must be under 30':'Misaligned: face the port head-on');}
  else if(Math.hypot(s.x-S.x,s.y-S.y)<39){const d=Math.hypot(s.x-S.x,s.y-S.y)||1;s.x=S.x+(s.x-S.x)/d*40;s.y=S.y+(s.y-S.y)/d*40;hit(s.x-S.x,s.y-S.y,0,0,S.vx,S.vy);}
+ if(st==='play'&&t<=0){t=0;end(false,'time');}
+}
+function txt(q,x,y,sz,al,col){ctx.font='700 '+sz+'px "Barlow Condensed","Arial Narrow",Arial,sans-serif';ctx.textAlign=al||'left';ctx.fillStyle=col||'#e8f0ff';ctx.fillText(q,x,y);}
+}
 </script>
 </body>
 </html>
