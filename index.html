@@ -55,6 +55,16 @@ document.getElementById('rs').onclick=()=>{if(st!=='title')begin(lv);};
 addEventListener('keydown',e=>{const key=e.key.length===1?e.key.toLowerCase():e.key;k[key]=1;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)&&e.target.tagName!=='BUTTON')e.preventDefault();if(key==='r'&&st!=='title')begin(lv);});
 addEventListener('keyup',e=>{k[e.key.length===1?e.key.toLowerCase():e.key]=0;});
 function hit(nx,ny,ox,oy,ovx,ovy){const d=Math.hypot(nx,ny)||1;
+ s.vx=nx/d*70+ovx;s.vy=ny/d*70+ovy;if(inv<=0){hull--;inv=1.3;flash('Impact! Hull '+hull+'/3');if(hull<=0)end(false,'hull');}}
+function upd(dt){
+ if(st!=='play')return;
+ clock+=dt;t-=dt;inv-=dt;if(msgT>0)msgT-=dt;
+ s.a+=((k.ArrowRight||k.d)?1:0)*2.4*dt-((k.ArrowLeft||k.a)?1:0)*2.4*dt;
+ thr=0;
+ if((k.ArrowUp||k.w)&&fuel>0){s.vx+=Math.cos(s.a)*95*dt;s.vy+=Math.sin(s.a)*95*dt;fuel-=18*dt;thr=1;used=1;}
+ if((k.ArrowDown||k.s)&&fuel>0){s.vx-=Math.cos(s.a)*60*dt;s.vy-=Math.sin(s.a)*60*dt;fuel-=10*dt;thr=-1;used=1;}
+ fuel=Math.max(0,fuel);
+ s.x+=s.vx*dt;s.y+=s.vy*dt;
 </script>
 </body>
 </html>
