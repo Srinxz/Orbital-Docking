@@ -75,6 +75,11 @@ function upd(dt){
  for(const a of ast){a.x+=a.vx*dt;a.y+=a.vy*dt;if(a.x<a.r||a.x>W-a.r)a.vx*=-1;if(a.y<40+a.r||a.y>H-a.r)a.vy*=-1;
   const d=Math.hypot(s.x-a.x,s.y-a.y);if(d<a.r+9){const nx=(s.x-a.x)/(d||1),ny=(s.y-a.y)/(d||1);s.x=a.x+nx*(a.r+10);s.y=a.y+ny*(a.r+10);hit(nx,ny,0,0,a.vx,a.vy);}}
  for(const r of sl){const o=Math.sin(clock*r.sp+r.ph)*r.amp;r.x=r.cx+r.ax*o;r.y=r.cy+r.ay*o;
+  const cx=Math.max(r.x-r.w/2,Math.min(s.x,r.x+r.w/2)),cy=Math.max(r.y-r.h/2,Math.min(s.y,r.y+r.h/2)),d=Math.hypot(s.x-cx,s.y-cy);
+  if(d<9){const nx=(s.x-cx)/(d||1),ny=(s.y-cy)/(d||1)||1;s.x=cx+nx*10;s.y=cy+ny*10;hit(nx,ny,0,0,0,0);}}
+ const nx=s.x+Math.cos(s.a)*12,ny=s.y+Math.sin(s.a)*12;
+ if(Math.hypot(nx-px,ny-py)<14){if(rs<30&&ae<.3)return end(true);const d=Math.hypot(s.x-S.x,s.y-S.y)||1;s.x=S.x+(s.x-S.x)/d*50;s.y=S.y+(s.y-S.y)/d*50;hit(s.x-S.x,s.y-S.y,0,0,S.vx,S.vy);if(st==='play')flash(rs>=30?'Too fast: relative speed must be under 30':'Misaligned: face the port head-on');}
+ else if(Math.hypot(s.x-S.x,s.y-S.y)<39){const d=Math.hypot(s.x-S.x,s.y-S.y)||1;s.x=S.x+(s.x-S.x)/d*40;s.y=S.y+(s.y-S.y)/d*40;hit(s.x-S.x,s.y-S.y,0,0,S.vx,S.vy);}
 </script>
 </body>
 </html>
